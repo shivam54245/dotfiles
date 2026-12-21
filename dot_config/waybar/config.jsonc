@@ -1,0 +1,43 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 35,
+    "spacing": 4,
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["pulseaudio", "bluetooth", "network", "battery", "tray"],
+
+    "hyprland/workspaces": {
+        "format": "{id}",
+        "on-click": "activate"
+    },
+    "clock": {
+        "format": "{:%a %d %b  %I:%M %p}"
+    },
+    "pulseaudio": {
+        "format": "{volume}% 󰕾",
+        "format-muted": "Muted 󰝟",
+//        "on-click": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center sound"
+    },
+    "bluetooth": {
+        "format": "Disconnected 󰂯",
+        "format-disabled": "Offline 󰂲",
+        "format-connected": "{device_alias} 󰂱",
+        "on-click": "blueman-manager",
+        "on-click-right": "rfkill toggle bluetooth"
+    },
+    "network": {
+        "format-wifi": "{essid} 󰤨",
+        "format-ethernet": "Connected 󰈀",
+        "format-disconnected": "Offline 󰤭",
+        "on-click": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center wifi"
+    },
+    "battery": {
+        "format": "{capacity}% 󰂄",
+        "on-click": "env XDG_CURRENT_DESKTOP=GNOME gnome-control-center power"
+    },
+    "tray": {
+        "icon-size": 16,
+        "spacing": 6
+    }
+}

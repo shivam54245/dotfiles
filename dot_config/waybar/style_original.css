@@ -1,0 +1,95 @@
+window#waybar {
+    background: transparent;
+    background-color: #11111b;
+    border-bottom: 2px solid #313244;
+    color: #cdd6f4;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    background-color: transparent;
+    color: #6c7086;
+    border-radius: 0;
+    border: none;
+}
+
+#workspaces button.active {
+    color: #89b4fa;
+    border-bottom: 2px solid #89b4fa;
+}
+
+#workspaces button.urgent {
+    color: #f38ba8;
+}
+
+#clock,
+#battery,
+#pulseaudio,
+#network,
+#tray {
+    padding: 0 10px;
+    margin: 4px 2px;
+    background-color: #181825;
+    border-radius: 4px;
+    color: #cdd6f4;
+}
+
+#network {
+    color: #a6e3a1;
+}
+
+#battery.warning {
+    color: #f9e2af;
+}
+
+#battery.critical {
+    color: #f38ba8;
+}
+
+* {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 13px;
+}
+
+
+
+
+
+
+
+window#waybar {
+}
+
+/* Floating glass pills for left, center, and right modules */
+.modules-left,
+.modules-center,
+.modules-right {
+    background: rgba(30, 30, 46, 0.45);      /* Catppuccin Mocha Base @ 45% */
+    border: 1px solid rgba(205, 214, 244, 0.18); /* Subtle frosted edge */
+    border-radius: 14px;
+    padding: 2px 10px;
+    margin: 6px 8px 0px 8px;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    color: rgba(205, 214, 244, 0.6);
+    background: transparent;
+    border-radius: 10px;
+}
+
+#workspaces button.active {
+    color: #cba6f7; /* Mauve */
+    background: rgba(203, 166, 247, 0.15);
+}
+
+#clock,
+#battery,
+#network,
+#pulseaudio,
+#tray {
+    padding: 0 8px;
+    color: #cdd6f4;
+}

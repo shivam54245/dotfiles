@@ -1,0 +1,111 @@
+
+# ==============================================================================
+# Basic Settings & UI Ergonomics
+# ==============================================================================
+set shell bash
+set tabstop 4
+set scrolloff 4
+set ratios 1:2:3
+set drawbox true
+set relativenumber true
+set hidden false
+set ignorecase true
+set smartcase true
+set incsearch true
+set mouse true
+set timefmt "2006-01-02 15:04"
+
+# ==============================================================================
+# Custom Shell Commands
+# ==============================================================================
+
+# Launch an interactive subshell in the currently viewed directory
+cmd subshell ${{
+    cd "$PWD"
+    clear
+    $SHELL
+}}
+
+# Create a new blank file
+cmd new-file ${{
+    printf "File name: "
+    read -r ans
+    [ -n "$ans" ] && touch -- "$ans"
+}}
+
+# Create a new directory
+cmd new-dir ${{
+    printf "Directory name: "
+    read -r ans
+    [ -n "$ans" ] && mkdir -p -- "$ans"
+}}
+
+# File opener handling source code, text, and GUI formats
+cmd open ${{
+    nvim "$f"
+}}
+
+# Enter directories only (remove accidental 'l' on files)
+cmd enter_dir ${{
+    if [ -d "$f" ]; then
+        lf -remote "send $id cd \"$f\""
+    fi
+}}
+
+# Permanent deletion with confirmation prompt
+cmd delete-permanently ${{
+    set -f
+    printf "Permanently delete selected items? [y/N] "
+    read -r ans
+    if [ "$ans" = "y" ] || [ "$ans" = "Y" ]; then
+        rm -rf -- $fx
+    fi
+}}
+
+# ==============================================================================
+# Key Mappings (Vim-Style)
+# ==============================================================================
+
+# Navigation & File Opening
+map <enter> open
+map l enter_dir
+
+# Creation
+map a new-file
+map A new-dir
+
+# Deletion & Renaming
+map r rename
+map D delete-permanently
+
+# Subshell & Shell Escape
+map e subshell
+
+# Toggle Hidden Files (dotfiles)
+map zh set hidden!
+
+
+
+# ==============================================================================
+# Theme Colours for Catppuccin Mocha
+# ==============================================================================
+
+# UI & Borders (Mauve tinted border)
+set drawbox
+set borderfmt "\033[38;2;147;119;184m"
+
+# Active cursor bar (Surface0 background + Pink bold text)
+set cursoractivefmt "\033[48;2;49;50;68;38;2;245;194;231;1m"
+set cursorparentfmt "\033[48;2;49;50;68;38;2;203;166;247m"
+set cursorpreviewfmt "\033[4;38;2;245;194;231m"
+
+# Selection / Copy / Cut markers
+set tagfmt "\033[38;2;245;194;231m"
+set copyfmt "\033[38;2;203;166;247;1m"
+set cutfmt "\033[38;2;243;139;168;1m"
+
+# Top path & bottom status prompt (Mauve directory + Pink file)
+set promptfmt "\033[38;2;203;166;247;1m%d\033[0m\033[38;2;245;194;231;1m%f\033[0m"
+set errorfmt "\033[48;2;243;139;168;38;2;30;30;46;1m"
+set statfmt "\033[38;2;245;194;231m%p\033[0m| %c| %u| %g| %S| %t| -> %l"
+
